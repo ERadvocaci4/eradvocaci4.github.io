@@ -1,0 +1,89 @@
+"use client"
+
+import Image from "next/image"
+import { ArrowRight } from "lucide-react"
+
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send/?phone=5562994170985&text=Ol%C3%A1%21+Tenho+interesse+nos+seus+servi%C3%A7os+jur%C3%ADdicos.+Poderia+me+passar+mais+informa%C3%A7%C3%B5es%3F&type=phone_number&app_absent=0"
+
+export function HeroSection() {
+  return (
+    <section
+      id="hero"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden"
+    >
+      {/* Background image with overlay */}
+      <div className="absolute inset-0">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-background/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background" />
+      </div>
+
+      {/* Gold decorative line */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] animate-shimmer" />
+
+      {/* Content */}
+      <div className="relative z-10 mx-auto max-w-4xl px-5 pt-24 pb-16 text-center">
+        {/* Logo */}
+        <div className="mb-8">
+          <Image
+            src="/images/logo-er.jpg"
+            alt="ER Advocacia - Eliandra Reis"
+            width={200}
+            height={200}
+            className="mx-auto h-28 w-28 rounded-full object-cover shadow-[0_0_30px_rgba(212,175,55,0.3)] sm:h-36 sm:w-36"
+            priority
+          />
+        </div>
+
+        {/* Badge */}
+        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-1.5">
+          <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="text-xs font-medium uppercase tracking-widest text-primary">
+            Excelência Jurídica
+          </span>
+        </div>
+
+        {/* Headline */}
+        <h1 className="font-serif text-4xl leading-tight font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-foreground">
+          <span className="text-balance">
+            Sua causa merece{" "}
+            <span className="text-gold-gradient">
+              estratégia e resultado
+            </span>
+          </span>
+        </h1>
+
+        {/* Sub-headline */}
+        <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
+          Assessoria jurídica de excelência liderada pela Dra. Eliandra Reis, com atendimento humanizado e compromisso inabalável com a justiça.
+        </p>
+
+        {/* CTA Button */}
+        <div className="mt-10">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="animate-pulse-gold inline-flex items-center gap-3 rounded-sm bg-primary px-8 py-4 text-base font-bold text-primary-foreground transition-transform hover:scale-105 sm:text-lg"
+          >
+            Falar com Especialista Agora
+            <ArrowRight className="h-5 w-5" />
+          </a>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Atendimento imediato via WhatsApp
+          </p>
+        </div>
+
+
+      </div>
+
+      {/* Bottom fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent" />
+    </section>
+  )
+}

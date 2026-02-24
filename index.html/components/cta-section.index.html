@@ -1,0 +1,52 @@
+"use client"
+
+import Image from "next/image"
+import { ArrowRight } from "lucide-react"
+
+const WHATSAPP_URL =
+  "https://api.whatsapp.com/send/?phone=5562994170985&text=Ol%C3%A1%21+Tenho+interesse+nos+seus+servi%C3%A7os+jur%C3%ADdicos.+Poderia+me+passar+mais+informa%C3%A7%C3%B5es%3F&type=phone_number&app_absent=0"
+
+export function CtaSection() {
+  return (
+    <section className="relative overflow-hidden py-24 md:py-32">
+      {/* Background accent */}
+      <div className="absolute inset-0 bg-card/50" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent" />
+
+      <div className="relative z-10 mx-auto max-w-3xl px-5 text-center">
+        <Image
+          src="/images/logo-er.jpg"
+          alt="ER Advocacia"
+          width={120}
+          height={120}
+          className="mx-auto mb-6 h-20 w-20 rounded-full object-cover shadow-[0_0_20px_rgba(212,175,55,0.25)]"
+        />
+
+        <h2 className="font-serif text-3xl font-bold text-foreground sm:text-4xl md:text-5xl text-balance">
+          Não espere mais para defender seus direitos
+        </h2>
+
+        <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          Fale agora com a nossa equipe e receba uma avaliação personalizada do
+          seu caso. O primeiro passo para a justiça começa aqui.
+        </p>
+
+        <div className="mt-10">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="animate-pulse-gold inline-flex items-center gap-3 rounded-sm bg-primary px-10 py-5 text-base font-bold text-primary-foreground transition-transform hover:scale-105 sm:text-lg"
+          >
+            Falar com Especialista Agora
+            <ArrowRight className="h-5 w-5" />
+          </a>
+        </div>
+
+        <p className="mt-5 text-xs text-muted-foreground">
+          Atendimento via WhatsApp — Rápido, seguro e sigiloso
+        </p>
+      </div>
+    </section>
+  )
+}

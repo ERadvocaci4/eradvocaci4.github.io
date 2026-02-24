@@ -1,0 +1,21 @@
+import { Navbar } from "@/components/navbar"
+import { HeroSection } from "@/components/hero-section"
+import { ServicesSection } from "@/components/services-section"
+import { DifferentialsSection } from "@/components/differentials-section"
+import { CtaSection } from "@/components/cta-section"
+import { Footer } from "@/components/footer"
+import { WhatsappFab } from "@/components/whatsapp-fab"
+
+export default function HomePage() {
+  return (
+    <main className="min-h-screen scroll-smooth">
+      <Navbar />
+      <HeroSection />
+      <ServicesSection />
+      <DifferentialsSection />
+      <CtaSection />
+      <Footer />
+      <WhatsappFab />
+    </main>
+  )
+}

@@ -1,0 +1,108 @@
+"use client"
+
+import { Clock, Lock, UserCheck, Award, PhoneCall, Target } from "lucide-react"
+
+const differentials = [
+  {
+    icon: Clock,
+    title: "Agilidade",
+    description:
+      "Respondemos com rapidez. Seu caso é tratado com a urgência que merece, sem burocracia desnecessária.",
+  },
+  {
+    icon: Lock,
+    title: "Sigilo Absoluto",
+    description:
+      "Sua privacidade é sagrada. Trabalhamos com total confidencialidade em todas as etapas do processo.",
+  },
+  {
+    icon: UserCheck,
+    title: "Atendimento Personalizado",
+    description:
+      "Cada cliente é único. Desenvolvemos estratégias sob medida para as particularidades do seu caso.",
+  },
+  {
+    icon: Award,
+    title: "Expertise Comprovada",
+    description:
+      "A Dra. Eliandra Reis lidera uma equipe com profundo conhecimento técnico e atuação prática.",
+  },
+  {
+    icon: PhoneCall,
+    title: "Disponibilidade Total",
+    description:
+      "Estamos acessíveis quando você precisa. Contato direto e respostas rápidas por WhatsApp.",
+  },
+  {
+    icon: Target,
+    title: "Foco em Resultados",
+    description:
+      "Nossa prioridade é a conquista dos seus direitos. Trabalhamos orientados para o melhor desfecho possível.",
+  },
+]
+
+export function DifferentialsSection() {
+  return (
+    <section id="diferenciais" className="relative py-24 md:py-32">
+      <div className="mx-auto max-w-7xl px-5">
+        {/* Section header */}
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="text-xs font-medium uppercase tracking-widest text-primary">
+            Por Que Nos Escolher
+          </span>
+          <h2 className="mt-3 font-serif text-3xl font-bold text-foreground sm:text-4xl md:text-5xl text-balance">
+            Compromisso com a sua causa
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            Na ER Advocacia, cada detalhe importa. Conheça os diferenciais que fazem nossos clientes confiarem no nosso trabalho.
+          </p>
+        </div>
+
+        {/* Differentials grid */}
+        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {differentials.map((item, index) => (
+            <div key={item.title} className="flex gap-5">
+              {/* Number + icon */}
+              <div className="flex flex-shrink-0 flex-col items-center gap-2">
+                <span className="font-serif text-3xl font-bold text-primary/30">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/30">
+                  <item.icon className="h-5 w-5 text-primary" />
+                </div>
+              </div>
+
+              {/* Text */}
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Testimonial / Quote */}
+        <div className="mx-auto mt-20 max-w-3xl rounded-lg border border-primary/20 bg-card p-8 text-center md:p-12">
+          <div className="mx-auto mb-6 h-[1px] w-12 bg-primary" />
+          <blockquote className="font-serif text-lg italic leading-relaxed text-foreground md:text-xl">
+            {'"'}Minha missão é garantir que cada cliente receba a atenção e a
+            dedicação que seu caso merece. A justiça não é abstrata — ela se
+            constrói com estratégia, conhecimento e compromisso.{'"'}
+          </blockquote>
+          <div className="mt-6">
+            <p className="font-serif text-base font-semibold text-primary">
+              Dra. Eliandra Reis
+            </p>
+            <p className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">
+              Fundadora da ER Advocacia
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
